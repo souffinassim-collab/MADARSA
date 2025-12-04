@@ -1,26 +1,181 @@
 /* Thème clair (par défaut) */
 :root {
-  --ion-background-color: #ffffff;
-  --ion-text-color: #000000;
+  /* Couleurs principales - Vert Émeraude et Or */
+  --ion-color-primary: #059669;
+  --ion-color-primary-rgb: 5, 150, 105;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #047857;
+  --ion-color-primary-tint: #34d399;
+
+  --ion-color-secondary: #d97706;
+  --ion-color-secondary-rgb: 217, 119, 6;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #b45309;
+  --ion-color-secondary-tint: #f59e0b;
+
+  --ion-color-tertiary: #0f766e;
+  --ion-color-tertiary-rgb: 15, 118, 110;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #0d655d;
+  --ion-color-tertiary-tint: #14b8a6;
+
+  /* Arrière-plan et texte */
+  --ion-background-color: #f3f4f6;
+  --ion-background-color-rgb: 243, 244, 246;
+  
+  --ion-text-color: #1f2937;
+  --ion-text-color-rgb: 31, 41, 55;
+
+  /* Composants */
   --ion-card-background: #ffffff;
   --ion-item-background: #ffffff;
-  --ion-border-color: #e0e0e0;
+  --ion-border-color: #e5e7eb;
+  
+  /* Typographie */
+  --ion-font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 /* Thème sombre */
 html.dark,
 body.dark,
 ion-app.dark {
-  --ion-background-color: #1a1a1a;
-  --ion-text-color: #ffffff;
-  --ion-card-background: #2d2d2d;
-  --ion-item-background: #2d2d2d;
-  --ion-border-color: #404040;
+  /* Couleurs principales ajustées pour le sombre */
+  --ion-color-primary: #10b981;
+  --ion-color-primary-rgb: 16, 185, 129;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #059669;
+  --ion-color-primary-tint: #34d399;
+
+  --ion-color-secondary: #fbbf24;
+  --ion-color-secondary-rgb: 251, 191, 36;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0, 0, 0;
+  --ion-color-secondary-shade: #f59e0b;
+  --ion-color-secondary-tint: #fcd34d;
+
+  /* Arrière-plan et texte */
+  --ion-background-color: #111827;
+  --ion-background-color-rgb: 17, 24, 39;
+  
+  --ion-text-color: #f9fafb;
+  --ion-text-color-rgb: 249, 250, 251;
+
+  /* Composants */
+  --ion-card-background: #1f2937;
+  --ion-item-background: #1f2937;
+  --ion-border-color: #374151;
 }
 
+/* Styles globaux améliorés */
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+ion-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  margin: 16px;
+  border: 1px solid var(--ion-border-color);
+}
+
+ion-card-header {
+  padding-bottom: 8px;
+}
+
+ion-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ion-color-primary);
+}
+
+ion-card-subtitle {
+  color: var(--ion-color-secondary);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+ion-item {
+  --border-radius: 8px;
+  margin: 4px 8px;
+}
+
+/* Boutons modernes */
+ion-button {
+  --border-radius: 8px;
+  --box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+ion-button.button-solid {
+  --box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.2), 0 2px 4px -1px rgba(5, 150, 105, 0.1);
+}
+
+/* Inputs stylisés */
+ion-item.item-input {
+  --background: transparent;
+  border: 1px solid var(--ion-border-color);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+ion-item.item-input.item-has-focus {
+  border-color: var(--ion-color-primary);
+  box-shadow: 0 0 0 1px var(--ion-color-primary);
+}
+
+/* En-têtes et barres d'outils */
+ion-header {
+  box-shadow: none;
+}
+
+ion-toolbar {
+  --background: var(--ion-background-color);
+  --border-width: 0;
+}
+
+ion-title {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--ion-color-primary);
+}
+
+/* Menu latéral */
+ion-menu ion-content {
+  --background: var(--ion-background-color);
+}
+
+ion-menu ion-item {
+  --background: transparent;
+  --color: var(--ion-text-color);
+  margin: 4px 16px;
+  border-radius: 8px;
+}
+
+ion-menu ion-item.selected {
+  --background: rgba(5, 150, 105, 0.1);
+  --color: var(--ion-color-primary);
+  font-weight: 600;
+}
+
+ion-menu ion-note {
+  padding-left: 16px;
+  padding-bottom: 16px;
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ion-text-color);
+  opacity: 0.7;
+}
+
+/* Mode sombre spécifique */
 body.dark ion-card {
   background: var(--ion-card-background);
   color: var(--ion-text-color);
+  border-color: var(--ion-border-color);
 }
 
 body.dark ion-item {
@@ -33,13 +188,8 @@ body.dark ion-content {
   --color: var(--ion-text-color);
 }
 
-body.dark ion-header {
-  --background: var(--ion-card-background);
-  --color: var(--ion-text-color);
-}
-
-body.dark ion-toolbar {
-  --background: var(--ion-card-background);
+body.dark ion-header ion-toolbar {
+  --background: var(--ion-background-color);
   --color: var(--ion-text-color);
 }
 
@@ -52,115 +202,16 @@ body.dark ion-list {
   background: var(--ion-background-color);
 }
 
-body.dark ion-searchbar {
-  --background: var(--ion-item-background);
-  --color: var(--ion-text-color);
+/* Motif géométrique subtil pour le fond (optionnel) */
+.islamic-pattern {
+  background-image: radial-gradient(var(--ion-color-primary) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.05;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: -1;
 }
-
-body.dark ion-input {
-  --background: var(--ion-item-background);
-  --color: var(--ion-text-color);
-}
-
-body.dark ion-select {
-  --background: var(--ion-item-background);
-  --color: var(--ion-text-color);
-}
-
-body.dark ion-modal {
-  --background: var(--ion-background-color);
-  --color: var(--ion-text-color);
-}
-
-body.dark ion-alert {
-  --background: var(--ion-card-background);
-  --color: var(--ion-text-color);
-}
-
-body.dark ion-label {
-  --color: var(--ion-text-color);
-  color: var(--ion-text-color) !important;
-}
-
-body.dark ion-select {
-  --color: var(--ion-text-color);
-  color: var(--ion-text-color) !important;
-}
-
-body.dark ion-select::part(text) {
-  color: var(--ion-text-color) !important;
-}
-
-body.dark ion-select::part(placeholder) {
-  color: rgba(255, 255, 255, 0.6) !important;
-}
-
-body.dark ion-item {
-  --color: var(--ion-text-color);
-}
-
-body.dark ion-item ion-label {
-  color: var(--ion-text-color) !important;
-}
-
-body.dark ion-toggle {
-  --handle-background: #ffffff;
-  --background-checked: #3880ff;
-}
-
-body.dark ion-menu ion-item {
-  --color: var(--ion-text-color);
-}
-
-body.dark ion-menu ion-label {
-  color: var(--ion-text-color) !important;
-}
-
-body.dark ion-menu ion-select {
-  --color: var(--ion-text-color);
-  color: var(--ion-text-color) !important;
-}
-
-body.dark ion-menu ion-select::part(text) {
-  color: var(--ion-text-color) !important;
-}
-
-/* Styles spécifiques pour le menu en mode sombre */
-body.dark ion-menu ion-content {
-  --background: var(--ion-card-background);
-  --color: var(--ion-text-color);
-}
-
-body.dark ion-menu ion-item ion-icon {
-  color: var(--ion-text-color);
-}
-
-/* Assurer que tous les textes dans le menu sont visibles */
-body.dark ion-menu ion-item,
-body.dark ion-menu ion-label,
-body.dark ion-menu ion-select,
-body.dark ion-menu .item-native,
-body.dark ion-menu .item-inner {
-  color: var(--ion-text-color) !important;
-}
-
-body.dark ion-menu ion-item {
-  --background: transparent;
-  --color: var(--ion-text-color);
-  --border-color: var(--ion-border-color);
-}
-
-/* Style pour le select dans le menu */
-body.dark ion-menu ion-select {
-  --placeholder-color: rgba(255, 255, 255, 0.6);
-  --placeholder-opacity: 1;
-}
-
-body.dark ion-menu ion-select .select-text {
-  color: var(--ion-text-color) !important;
-}
-
-body.dark ion-menu ion-select .select-placeholder {
-  color: rgba(255, 255, 255, 0.6) !important;
-}
-

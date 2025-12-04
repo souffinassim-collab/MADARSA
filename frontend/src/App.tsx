@@ -27,38 +27,66 @@ function AppContent() {
 
   return (
     <IonApp>
+      <div className="islamic-bg"></div>
       <IonReactRouter>
         <IonSplitPane when="lg" contentId="main">
-          <IonMenu contentId="main">
-            <IonHeader>
+          <IonMenu contentId="main" type="overlay">
+            <IonHeader className="ion-no-border">
               <IonToolbar>
-                <IonTitle>{t('appName')}</IonTitle>
+                <div className="p-4 text-center">
+                  <h1 className="text-2xl font-bold text-primary m-0" style={{ fontFamily: 'Amiri, serif' }}>
+                    {t('appName')}
+                  </h1>
+                  <div className="text-xs text-medium opacity-70">Système de Gestion Scolaire</div>
+                </div>
               </IonToolbar>
             </IonHeader>
             <IonContent>
-              <IonList>
-                <IonItem>
+              <IonList lines="none" className="p-2">
+                <IonItem button routerLink="/" routerDirection="root" detail={false} className="mb-2 rounded-lg">
+                  <IonIcon slot="start" icon={bookOutline} className="text-primary" />
+                  <IonLabel>{t('home')}</IonLabel>
+                </IonItem>
+                <IonItem button routerLink="/students" routerDirection="root" detail={false} className="mb-2 rounded-lg">
+                  <IonIcon slot="start" icon={peopleOutline} className="text-primary" />
+                  <IonLabel>{t('students')}</IonLabel>
+                </IonItem>
+                <IonItem button routerLink="/teachers" routerDirection="root" detail={false} className="mb-2 rounded-lg">
+                  <IonIcon slot="start" icon={personOutline} className="text-primary" />
+                  <IonLabel>{t('teachers')}</IonLabel>
+                </IonItem>
+                <IonItem button routerLink="/payments" routerDirection="root" detail={false} className="mb-2 rounded-lg">
+                  <IonIcon slot="start" icon={cashOutline} className="text-primary" />
+                  <IonLabel>{t('payments')}</IonLabel>
+                </IonItem>
+                <IonItem button routerLink="/attendance" routerDirection="root" detail={false} className="mb-2 rounded-lg">
+                  <IonIcon slot="start" icon={calendarOutline} className="text-primary" />
+                  <IonLabel>{t('attendance')}</IonLabel>
+                </IonItem>
+                <IonItem button routerLink="/quran" routerDirection="root" detail={false} className="mb-2 rounded-lg">
+                  <IonIcon slot="start" icon={bookOutline} className="text-primary" />
+                  <IonLabel>{t('quran')}</IonLabel>
+                </IonItem>
+              </IonList>
+
+              <div className="p-4 mt-4 border-t border-gray-200 dark:border-gray-700">
+                <IonItem lines="none" className="mb-2">
+                  <IonIcon icon={theme === 'dark' ? moonOutline : sunnyOutline} slot="start" className="text-secondary" />
+                  <IonLabel>{t('theme')}</IonLabel>
+                  <IonToggle checked={theme === 'dark'} onIonChange={toggleTheme} slot="end" />
+                </IonItem>
+                
+                <IonItem lines="none">
                   <IonLabel>{t('language')}</IonLabel>
-                  <IonSelect value={i18n.language} onIonChange={(e) => changeLanguage(e.detail.value)}>
-                    <IonSelectOption value="fr">{t('french')}</IonSelectOption>
-                    <IonSelectOption value="ar">{t('arabic')}</IonSelectOption>
+                  <IonSelect value={i18n.language} onIonChange={(e) => changeLanguage(e.detail.value)} interface="popover">
+                    <IonSelectOption value="fr">Français</IonSelectOption>
+                    <IonSelectOption value="ar">العربية</IonSelectOption>
                   </IonSelect>
                 </IonItem>
-                <IonItem>
-                  <IonIcon icon={theme === 'dark' ? moonOutline : sunnyOutline} slot="start" />
-                  <IonLabel>{t('theme')}</IonLabel>
-                  <IonToggle checked={theme === 'dark'} onIonChange={toggleTheme} />
-                </IonItem>
-                <IonItem button routerLink="/">{t('home')}</IonItem>
-                <IonItem button routerLink="/students">{t('students')}</IonItem>
-                <IonItem button routerLink="/teachers">{t('teachers')}</IonItem>
-                <IonItem button routerLink="/payments">{t('payments')}</IonItem>
-                <IonItem button routerLink="/attendance">{t('attendance')}</IonItem>
-                <IonItem button routerLink="/quran">{t('quran')}</IonItem>
-              </IonList>
+              </div>
             </IonContent>
           </IonMenu>
-          <IonContent id="main">
+          <IonContent id="main" className="ion-padding">
             <IonTabs>
               <IonRouterOutlet>
                 <Switch>
@@ -71,7 +99,7 @@ function AppContent() {
                   <Redirect to="/" />
                 </Switch>
               </IonRouterOutlet>
-              <IonTabBar slot="bottom">
+              <IonTabBar slot="bottom" className="border-t border-gray-200 dark:border-gray-800">
                 <IonTabButton tab="students" href="/students">
                   <IonIcon icon={peopleOutline} />
                   <IonLabel>{t('students')}</IonLabel>
