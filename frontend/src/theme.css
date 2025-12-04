@@ -25,7 +25,7 @@
   /* Arrière-plan et texte */
   --ion-background-color: #f3f4f6;
   --ion-background-color-rgb: 243, 244, 246;
-  
+
   --ion-text-color: #1f2937;
   --ion-text-color-rgb: 31, 41, 55;
 
@@ -33,7 +33,7 @@
   --ion-card-background: #ffffff;
   --ion-item-background: #ffffff;
   --ion-border-color: #e5e7eb;
-  
+
   /* Typographie */
   --ion-font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
@@ -60,7 +60,7 @@ ion-app.dark {
   /* Arrière-plan et texte */
   --ion-background-color: #111827;
   --ion-background-color-rgb: 17, 24, 39;
-  
+
   --ion-text-color: #f9fafb;
   --ion-text-color-rgb: 249, 250, 251;
 
@@ -200,6 +200,15 @@ body.dark ion-menu {
 
 body.dark ion-list {
   background: var(--ion-background-color);
+}
+
+/* Split Pane Border */
+ion-split-pane {
+  --border: 1px solid var(--ion-border-color);
+}
+
+ion-menu {
+  border-right: 1px solid var(--ion-border-color);
 }
 
 /* Motif géométrique subtil pour le fond (optionnel) */

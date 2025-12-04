@@ -18,7 +18,7 @@ setupIonicReact();
 function AppContent() {
   const { t, i18n } = useTranslation();
   const { theme, toggleTheme } = useTheme();
-  
+
   const changeLanguage = (lang: string) => {
     i18n.changeLanguage(lang);
     document.documentElement.lang = lang;
@@ -29,8 +29,8 @@ function AppContent() {
     <IonApp>
       <div className="islamic-bg"></div>
       <IonReactRouter>
-        <IonSplitPane when="lg" contentId="main">
-          <IonMenu contentId="main" type="overlay">
+        <IonSplitPane when="md" contentId="main">
+          <IonMenu contentId="main">
             <IonHeader className="ion-no-border">
               <IonToolbar>
                 <div className="p-4 text-center">
@@ -75,7 +75,7 @@ function AppContent() {
                   <IonLabel>{t('theme')}</IonLabel>
                   <IonToggle checked={theme === 'dark'} onIonChange={toggleTheme} slot="end" />
                 </IonItem>
-                
+
                 <IonItem lines="none">
                   <IonLabel>{t('language')}</IonLabel>
                   <IonSelect value={i18n.language} onIonChange={(e) => changeLanguage(e.detail.value)} interface="popover">
