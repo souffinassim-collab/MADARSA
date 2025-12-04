@@ -1,0 +1,3 @@
+﻿export function formatDZD(value: number): string {
+  return new Intl.NumberFormat('fr-DZ', { style: 'currency', currency: 'DZD', maximumFractionDigits: 2 }).format(value);
+}

@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model attendance {
+  id        Int               @id @default(autoincrement())
+  date      DateTime          @default(now())
+  status    attendance_status
+  delayMin  Int               @default(0)
+  studentId Int
+  teacherId Int?
+  student   student           @relation(fields: [studentId], references: [id], map: "attendance_ibfk_1")
+  teacher   teacher?          @relation(fields: [teacherId], references: [id], map: "attendance_ibfk_2")
+
+  @@index([studentId], map: "studentId")
+  @@index([teacherId], map: "teacherId")
+}
+
+model payment {
+  id        Int            @id @default(autoincrement())
+  studentId Int
+  amountDZD Decimal        @db.Decimal(10, 2)
+  month     Int
+  year      Int
+  paidAt    DateTime       @default(now())
+  method    payment_method
+  note      String?
+  student   student        @relation(fields: [studentId], references: [id], map: "payment_ibfk_1")
+
+  @@index([studentId], map: "studentId")
+}
+
+model quranprogress {
+  id         Int      @id @default(autoincrement())
+  studentId  Int
+  surah      String
+  fromAyah   Int
+  toAyah     Int
+  notes      String?
+  recordedAt DateTime @default(now())
+  student    student  @relation(fields: [studentId], references: [id], map: "quranprogress_ibfk_1")
+
+  @@index([studentId], map: "studentId")
+}
+
+model student {
+  id            Int             @id @default(autoincrement())
+  firstName     String
+  lastName      String
+  phone         String?         @unique(map: "phone")
+  guardianName  String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @default(now())
+  attendance    attendance[]
+  payment       payment[]
+  quranprogress quranprogress[]
+}
+
+model teacher {
+  id         Int          @id @default(autoincrement())
+  firstName  String
+  lastName   String
+  phone      String?      @unique(map: "phone")
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @default(now())
+  attendance attendance[]
+}
+
+enum attendance_status {
+  PRESENT
+  ABSENT
+  LATE
+}
+
+enum payment_method {
+  CASH
+  CARD
+  TRANSFER
+}

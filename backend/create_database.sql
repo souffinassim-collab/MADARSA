@@ -1,0 +1,70 @@
+-- Script SQL pour créer la base de données MADARSA
+-- Exécute ce script dans MySQL (via phpMyAdmin, MySQL Workbench, ou ligne de commande)
+
+-- Créer la base de données
+CREATE DATABASE IF NOT EXISTS madarsa CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Utiliser la base de données
+USE madarsa;
+
+-- Table Student
+CREATE TABLE IF NOT EXISTS `Student` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `firstName` VARCHAR(191) NOT NULL,
+  `lastName` VARCHAR(191) NOT NULL,
+  `phone` VARCHAR(191) UNIQUE,
+  `guardianName` VARCHAR(191),
+  `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `updatedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Table Teacher
+CREATE TABLE IF NOT EXISTS `Teacher` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `firstName` VARCHAR(191) NOT NULL,
+  `lastName` VARCHAR(191) NOT NULL,
+  `phone` VARCHAR(191) UNIQUE,
+  `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `updatedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Table Attendance
+CREATE TABLE IF NOT EXISTS `Attendance` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `date` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `status` ENUM('PRESENT', 'ABSENT', 'LATE') NOT NULL,
+  `delayMin` INT NOT NULL DEFAULT 0,
+  `studentId` INT NOT NULL,
+  `teacherId` INT,
+  FOREIGN KEY (`studentId`) REFERENCES `Student`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  FOREIGN KEY (`teacherId`) REFERENCES `Teacher`(`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Table Payment
+CREATE TABLE IF NOT EXISTS `Payment` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `studentId` INT NOT NULL,
+  `amountDZD` DECIMAL(10,2) NOT NULL,
+  `month` INT NOT NULL,
+  `year` INT NOT NULL,
+  `paidAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `method` ENUM('CASH', 'CARD', 'TRANSFER') NOT NULL,
+  `note` VARCHAR(191),
+  FOREIGN KEY (`studentId`) REFERENCES `Student`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Table QuranProgress
+CREATE TABLE IF NOT EXISTS `QuranProgress` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `studentId` INT NOT NULL,
+  `surah` VARCHAR(191) NOT NULL,
+  `fromAyah` INT NOT NULL,
+  `toAyah` INT NOT NULL,
+  `notes` VARCHAR(191),
+  `recordedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  FOREIGN KEY (`studentId`) REFERENCES `Student`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Afficher les tables créées
+SHOW TABLES;
+

@@ -1,0 +1,166 @@
+/* Thème clair (par défaut) */
+:root {
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000000;
+  --ion-card-background: #ffffff;
+  --ion-item-background: #ffffff;
+  --ion-border-color: #e0e0e0;
+}
+
+/* Thème sombre */
+html.dark,
+body.dark,
+ion-app.dark {
+  --ion-background-color: #1a1a1a;
+  --ion-text-color: #ffffff;
+  --ion-card-background: #2d2d2d;
+  --ion-item-background: #2d2d2d;
+  --ion-border-color: #404040;
+}
+
+body.dark ion-card {
+  background: var(--ion-card-background);
+  color: var(--ion-text-color);
+}
+
+body.dark ion-item {
+  --background: var(--ion-item-background);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-content {
+  --background: var(--ion-background-color);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-header {
+  --background: var(--ion-card-background);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-toolbar {
+  --background: var(--ion-card-background);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-menu {
+  --background: var(--ion-card-background);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-list {
+  background: var(--ion-background-color);
+}
+
+body.dark ion-searchbar {
+  --background: var(--ion-item-background);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-input {
+  --background: var(--ion-item-background);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-select {
+  --background: var(--ion-item-background);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-modal {
+  --background: var(--ion-background-color);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-alert {
+  --background: var(--ion-card-background);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-label {
+  --color: var(--ion-text-color);
+  color: var(--ion-text-color) !important;
+}
+
+body.dark ion-select {
+  --color: var(--ion-text-color);
+  color: var(--ion-text-color) !important;
+}
+
+body.dark ion-select::part(text) {
+  color: var(--ion-text-color) !important;
+}
+
+body.dark ion-select::part(placeholder) {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+body.dark ion-item {
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-item ion-label {
+  color: var(--ion-text-color) !important;
+}
+
+body.dark ion-toggle {
+  --handle-background: #ffffff;
+  --background-checked: #3880ff;
+}
+
+body.dark ion-menu ion-item {
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-menu ion-label {
+  color: var(--ion-text-color) !important;
+}
+
+body.dark ion-menu ion-select {
+  --color: var(--ion-text-color);
+  color: var(--ion-text-color) !important;
+}
+
+body.dark ion-menu ion-select::part(text) {
+  color: var(--ion-text-color) !important;
+}
+
+/* Styles spécifiques pour le menu en mode sombre */
+body.dark ion-menu ion-content {
+  --background: var(--ion-card-background);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-menu ion-item ion-icon {
+  color: var(--ion-text-color);
+}
+
+/* Assurer que tous les textes dans le menu sont visibles */
+body.dark ion-menu ion-item,
+body.dark ion-menu ion-label,
+body.dark ion-menu ion-select,
+body.dark ion-menu .item-native,
+body.dark ion-menu .item-inner {
+  color: var(--ion-text-color) !important;
+}
+
+body.dark ion-menu ion-item {
+  --background: transparent;
+  --color: var(--ion-text-color);
+  --border-color: var(--ion-border-color);
+}
+
+/* Style pour le select dans le menu */
+body.dark ion-menu ion-select {
+  --placeholder-color: rgba(255, 255, 255, 0.6);
+  --placeholder-opacity: 1;
+}
+
+body.dark ion-menu ion-select .select-text {
+  color: var(--ion-text-color) !important;
+}
+
+body.dark ion-menu ion-select .select-placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
